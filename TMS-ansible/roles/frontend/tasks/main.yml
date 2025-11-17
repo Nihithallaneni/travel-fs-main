@@ -1,0 +1,16 @@
+---
+- name: Copy deployment file
+  copy:
+    src: deployment.yml
+    dest: /tmp/deployment.yml
+
+- name: Copy service file
+  copy:
+    src: service.yml
+    dest: /tmp/service.yml
+
+- name: Apply frontend Kubernetes deployment
+  command: kubectl apply -f /tmp/deployment.yml
+
+- name: Apply frontend Kubernetes service
+  command: kubectl apply -f /tmp/service.yml

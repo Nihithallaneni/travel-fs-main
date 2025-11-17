@@ -1,0 +1,21 @@
+---
+- name: Install Docker
+  apt:
+    name: docker.io
+    state: present
+    update_cache: yes
+
+- name: Pull backend image
+  docker_image:
+    name: tms-backend
+    tag: latest
+    source: pull
+
+- name: Run backend container
+  docker_container:
+    name: tms-backend
+    image: tms-backend:latest
+    state: started
+    restart_policy: always
+    published_ports:
+      - "8080:8080"

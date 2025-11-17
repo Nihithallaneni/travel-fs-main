@@ -1,0 +1,6 @@
+---
+- name: Deploy TMS Frontend to Kubernetes
+  hosts: k8s_master
+  become: yes
+  roles:
+    - frontend

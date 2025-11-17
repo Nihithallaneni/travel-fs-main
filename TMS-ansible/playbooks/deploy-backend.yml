@@ -1,0 +1,6 @@
+---
+- name: Deploy TMS Backend
+  hosts: backend_host
+  become: yes
+  roles:
+    - backend
